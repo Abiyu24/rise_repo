@@ -1,0 +1,278 @@
+<odoo>
+    <template id="custom_report_saleorder_proforma_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="docs"/>
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <main>
+                        <div class="row mb-4">
+                            <div class=" text-center">
+                                <h3 style="font-size: 16px; font-weight: bold; margin-top: 15px; text-decoration: underline;">
+                                    PROFORMA INVOICE
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <p style="margin: 0; text-align: right;">
+                                <strong>Dated:</strong>
+                                <span t-field="doc.date_order"/>
+                            </p>
+                            <p style="margin: 0; text-align: right;">
+                                <strong>PI No.:</strong>
+                                <span t-field="doc.purchase_order_number_of_customer"/>
+                            </p>
+                        </div>
+
+                        <table style="width: 100%; margin-bottom: 0;border: none">
+                            <tr>
+                                <td style="width: 50%; padding: 0;border: none">
+                                    <div style="margin-bottom: 0px;">
+                                        <p style="margin: 0 0 5px 0;">
+                                            Supplier:
+                                            <span t-field="doc.supplier_id.name"/>
+                                        </p>
+                                        <div style="margin-left: 15px; line-height: 1.2;">
+                                            <div>
+                                                <span t-field="doc.supplier_id.street"/>
+                                            </div>
+                                            <div>
+                                                <span t-field="doc.supplier_id.zip"/>&#160;
+                                                <span t-field="doc.supplier_id.city"/>
+                                            </div>
+                                            <div>
+                                                <span t-field="doc.supplier_id.country_id.name"/>
+                                            </div>
+                                            <div>Tel.:
+                                                <span t-field="doc.supplier_id.phone"/>
+                                            </div>
+                                            <div>&#160;&#160;&#160;:
+                                                <span t-field="doc.supplier_id.mobile"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding: 0;border: none">
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <strong>Country of Origin</strong>
+                                            </td>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <span t-field="doc.country_origin_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <strong>Destination</strong>
+                                            </td>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <span t-field="doc.country_destination_id.name"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%;margin-bottom:0;text-decoration: none;border: none;">
+                            <tr>
+                                <td style="width: 50%; padding: 0;border: none">
+                                    <div style="margin-bottom: 0px;">
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Consignee:</strong>
+                                        </p>
+                                        <p style="margin: 0 0 0 15px;">
+                                            <span t-field="doc.partner_id.name"/>
+                                            <br/>
+                                            P.O. Box:
+                                            <span t-field="doc.partner_id.po_box"/>
+                                            <br/>
+                                            <span t-field="doc.partner_id.city"/>,
+                                            <span t-field="doc.partner_id.country_id.name"/>
+                                        </p>
+                                    </div>
+
+                                </td>
+                                <td style="width: 50%; padding: 0;text-decoration: none;border: none">
+                                    <div style="text-align: right; margin-bottom:0;">
+                                        <table style="display: inline-block; width:50%;0">
+                                            <tr>
+                                                <td style="padding: 5px; border: 1px solid black;">
+                                                    <strong>PO No.</strong>
+                                                </td>
+                                                <td style="padding: 5px; border: 1px solid black;">
+                                                    <span t-field="doc.purchase_order_number_of_customer"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 5px; border: 1px solid black;">
+                                                    <strong>Date</strong>
+                                                </td>
+                                                <td style="padding: 5px; border: 1px solid black;">
+                                                    <span t-field="doc.customer_date_order"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Ref: </strong><span t-field="doc.customer_date_order"/>
+                                                </td>
+
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <table style="width: 100%; margin-bottom: 0;border: none;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Item No.</th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Description of
+                                        Product
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Unit</th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Quantity</th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Unit Price
+                                        (USD)
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Total Price
+                                        (USD)
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">HS CODE</th>
+                                    <th style="border: 1px solid black; padding: 5px; text-align: left;">Shelf Life</th>
+                                    <!--th style="border: 1px solid black; padding: 5px; text-align: left;">Manufacturer
+                                    </th-->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.order_line" t-as="line">
+                                    <t t-if="not line.display_type or line.display_type == 'line_product'">
+                                        <tr>
+                                            <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                                <t t-esc="line_index + 1"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px;">
+                                                <span t-field="line.product_id.name"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px;">
+                                                <span t-field="line.product_uom.name"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                                <span t-field="line.product_uom_qty"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                                <span t-field="line.price_unit"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                                <span t-field="line.price_subtotal"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px;">
+                                                <span t-field="line.hs_code"/>
+                                            </td>
+                                            <td style="border: 1px solid black; padding: 5px;">
+                                                <span t-field="line.shelf_life_id.name"/>
+                                            </td>
+                                            <!--td style="border: 1px solid black; padding: 5px;">
+                                                <span t-field="line.manufacturer_id.name"/>
+                                            </td-->
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr>
+                                    <td colspan="4" style="border: 1px solid black; padding: 5px;">
+                                        <p style="margin: 0 0 15px 0;">
+                                            <strong>Amount in Word:</strong>
+                                            IN USD,
+                                            <span t-field="doc.number_to_words"/>
+                                        </p>
+                                    </td>
+                                    <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                        <strong>Total (USD)</strong>
+                                    </td>
+                                    <td colspan="6" style="border: 1px solid black; padding: 5px; text-align: right;">
+                                        <span t-field="doc.amount_total"/>
+                                    </td>
+<!--                                    <td colspan="3" style="border: 1px solid black; padding: 5px;"></td>-->
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width: 100%; margin-bottom: 0;text-decoration;border: none; ">
+                            <tr>
+                                <td style="width: 50%; padding: 0;border: none">
+                                    <div style="margin-bottom: 0;">
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Shipping Instruction:</strong>
+                                            <span t-field="doc.shipping_instruction"/>
+                                        </p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Port of Destination:</strong>
+                                            <span t-field="doc.location_destination"/>
+                                        </p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Port of Loading:</strong>
+                                            <span t-field="doc.location_loading"/>
+                                        </p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Delivery:</strong>
+                                            <span t-field="doc.delivery_date_range.name"/>
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p style="margin: 0 0 5px 0;text-decoration: none;">BANK DETAILS</p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Bank Name:</strong>
+                                            <span t-field="doc.bank_id.name"/>
+                                        </p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Bank Account No.:</strong>
+                                            <t t-foreach="doc.bank_account_ids" t-as="account">
+                                                <span t-field="account.acc_number"/>
+                                            </t>
+                                        </p>
+                                        <p style="margin: 0 0 5px 0;">
+                                            <strong>Bank Swift Code:</strong>
+                                            <span t-field="doc.bank_id.bic"/>
+                                        </p>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; text-align: right; padding: 0; margin-top:0;border: none">
+                                    <table style="display: inline-block; text-align: right;15px">
+                                        <tr>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <strong>TERM OF PAYMENT</strong>
+                                            </td>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <span t-field="doc.purchase_order_number_of_customer"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <strong>INCOTERM</strong>
+                                            </td>
+                                            <td style="padding: 5px; border: 1px solid black;">
+                                                <span t-field="doc.customer_date_order"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </main>
+                </div>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_proforma_invoice" model="ir.actions.report">
+        <field name="name">Proforma Invoice</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_sale_proforma_invoice.custom_report_saleorder_proforma_document</field>
+        <field name="report_file">custom_sale_proforma_invoice.custom_report_saleorder_proforma_document</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="print_report_name">'Proforma Invoice - %s' % (object.proforma_invoice_name)</field>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_letter_of_credit_user,access.lc.details.user,model_letter_of_credit,base.group_user,1,1,1,1
+access_sale_incoterm_user,sale.incoterm user access,model_sale_incoterm,base.group_user,1,0,0,0
+access_sale_incoterm_manager,sale.incoterm manager access,model_sale_incoterm,sales_team.group_sale_manager,1,1,1,1
+access_delivery_range_user,delivery.range user access,model_delivery_range,base.group_user,1,0,0,0
+access_delivery_range_manager,delivery.range manager access,model_delivery_range,sales_team.group_sale_manager,1,1,1,1
+access_product_shelf_life_user,product.shelf.life.user,model_product_shelf_life,base.group_user,1,1,1,1

@@ -1,0 +1,48 @@
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_proforma" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.proforma</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Proforma Invoice Reference -->
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="proforma_invoice_name" string="Proforma Invoice Reference" readonly="1" attrs="{'invisible': [('state', 'not in', ('draft', 'sent'))]}"/>
+                </xpath>
+                
+                <!-- Sales Order Reference -->
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', 'in', ('draft', 'sent'))]}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit the sale.order tree view to add proforma_invoice_name -->
+        <record id="view_order_tree_inherit_proforma" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit.proforma</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <!-- Add the proforma_invoice_name field before the name field -->
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="proforma_invoice_name"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_order_form_inherit_proforma_attribute_change" model="ir.ui.view">
+            <field name="name">sale.order.view.inherit.proforma</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                 <field name="company_id" position="attributes">
+                    <attribute name="groups"></attribute> <!-- Remove groups attribute -->
+                    <attribute name="string">Supplier</attribute> <!-- changed name -->
+                </field>
+                 <field name="partner_id" position="attributes">
+                    <attribute name="string">Consignee</attribute> <!-- changed name -->
+                </field>
+            </field>
+        </record>
+    </data>
+
+</odoo>

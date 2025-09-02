@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View for the Wizard -->
+    <record id="view_create_purchase_order_wizard_form" model="ir.ui.view">
+        <field name="name">create.purchase.order.wizard.form</field>
+        <field name="model">create.purchase.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Purchase Order">
+                <header>
+                <button name="action_create_purchase_order"
+                            string="Create Purchase Order" type="object"
+                            class="btn-primary"/>
+                    <!--button string="Cancel" special="cancel" class="btn-secondary"/-->
+                </header>
+                <!--xpath expr="//div[@class='oe_button_box']" position="inside">
+                    <button class="oe_stat_button" name="action_open_purchase_order"
+                                    type="object" icon="fa-bars">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value" align="center">
+                                        <field name="po_count" />
+                                    </span>
+                                    <span class="o_stat_text" >
+                                        Purchase Order
+                                    </span>
+                                </div>
+                    </button>
+                </xpath-->
+
+                <group>
+                    <field name="sale_order_id" readonly="1"/>
+                    <field name="partner_id"/>
+                    <field name="product_ids" widget="many2many_tags"/>
+                </group>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for the Wizard -->
+    <record id="action_create_purchase_order_wizard" model="ir.actions.act_window">
+        <field name="name">Create Purchase Order</field>
+        <field name="res_model">create.purchase.order.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_create_purchase_order_wizard_form"/>
+    </record>
+</odoo>

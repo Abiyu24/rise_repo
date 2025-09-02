@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_country_somaliland" model="res.country">
+            <field name="name">Somaliland</field>
+            <field name="code">XS</field>
+            <field name="phone_code">+252</field>
+            <field name="address_format">${city}, ${region}, Somaliland</field>
+        </record>
+    </data>
+</odoo>

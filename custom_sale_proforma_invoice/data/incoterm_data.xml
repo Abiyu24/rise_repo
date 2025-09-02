@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="incoterm_fas" model="sale.incoterm">
+        <field name="name">FAS</field>
+        <field name="description">Free Alongside Ship</field>
+        <field name="transport_type">sea</field>
+    </record>
+    <record id="incoterm_fob" model="sale.incoterm">
+        <field name="name">FOB</field>
+        <field name="description">Free on Board</field>
+        <field name="transport_type">sea</field>
+    </record>
+    <record id="incoterm_cfr" model="sale.incoterm">
+        
+        <field name="name">CFR</field>
+        <field name="description">Cost and Freight</field>
+        <field name="transport_type">sea</field>
+    </record>
+    <record id="incoterm_cif" model="sale.incoterm">
+        <field name="name">CIF</field>
+        <field name="description">Cost Insurance and Freight</field>
+        <field name="transport_type">sea</field>
+    </record>
+     <record id="incoterm_fca" model="sale.incoterm">
+        <field name="name">FCA</field>
+        <field name="description">Free Carrier</field>
+        <field name="transport_type">air</field>
+    </record>
+</odoo>

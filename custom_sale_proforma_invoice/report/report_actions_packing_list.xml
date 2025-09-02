@@ -1,0 +1,125 @@
+<odoo>
+  <template id="custom_report_saleorder_packing_list_document">
+    <t t-call="web.external_layout">
+      <t t-set="doc" t-value="docs" />
+      <t t-foreach="docs" t-as="doc">
+        <div class="page">
+          <main>
+            
+            <div class="row">
+              <div class="col-6">
+                <h2>Paking List</h2>
+              </div>
+              <div class="col-6 text-end">
+                <p>
+                  <strong>Dated:</strong>
+                  <span t-field="doc.date_order" />
+                </p>
+                <p>
+                  <strong>Invoice No.:</strong>
+                  <span t-field="doc.proforma_invoice_name" />
+                </p>
+              </div>
+            </div>
+            <hr />
+
+            
+            <div class="row mt-4">
+              <div class="col-6">
+                <t t-if="doc.partner_id">
+                  <strong>Consignee:</strong>
+                  <p>
+                    <span t-field="doc.partner_id.name" /><br />
+                    <span t-field="doc.partner_id.zip" /><br />
+                    <span t-field="doc.partner_id.street" />
+                    <span t-field="doc.partner_id.city" />, <span t-field="doc.partner_id.country_id.name" /><br />
+                    <span t-field="doc.partner_id.phone" /><br />
+                    <span t-field="doc.partner_id.email" /><br />
+
+                  </p>
+                </t>
+               
+              </div>
+              <div class="col-6">
+                <t t-if="doc.country_origin_id or doc.country_destination_id">
+                  <table style="width: 100%; border: 1px solid black; border-collapse: collapse; margin-bottom: 20px">
+                    <tr>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <strong>Country of Origin</strong>
+                      </td>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <span t-field="doc.country_origin_id.name" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <strong>Country of Destination</strong>
+                      </td>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <span t-field="doc.country_destination_id.name" />
+                      </td>
+                    </tr>
+                  </table>
+                </t>
+              </div>
+            </div>
+            <div class="col-6" style="width: 100%; margin-top: 20px;">
+              <t t-if="doc.packing_list">
+                
+                <div style="width: 100%; border: 1px solid black; padding: 20px;">
+                  <t t-esc="doc.packing_list" />
+                </div>
+              </t>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                     <br></br>
+               
+                 <t t-if="doc.lc_no">
+                  <strong>L/C:</strong>
+                  <span t-field="doc.lc_no" /><br />
+                </t>
+                <t t-if="doc.incoterm_id">
+                  <strong>Incoterm:</strong>
+                  <span t-field="doc.incoterm_id.name" /><br />
+                </t>
+                <t t-if="doc.shipping_instruction">
+                  <strong>Shipping Instruction:</strong>
+                  <span t-field="doc.shipping_instruction" /><br />
+                </t>
+                
+                <t t-if="doc.location_loading">
+                  <strong>Port of Loading:</strong>
+                  <span t-field="doc.location_loading" /><br />
+                </t>
+                <t t-if="doc.port_of_discharge">
+                  <strong>Port of Discharge:</strong>
+                  <span t-field="doc.port_of_discharge" /><br />
+                </t>
+                <t t-if="doc.location_destination">
+                  <strong>Port of Final Destination:</strong>
+                  <span t-field="doc.location_destination" /><br />
+                </t>
+                <t t-if="doc.delivery_date_range">
+                  <strong>Delivery:</strong>
+                  <span t-field="doc.delivery_date_range.name" /><br />
+                </t>
+                
+              </div>
+            </div>
+          </main>
+        </div>
+      </t>
+    </t>
+  </template>
+
+  <record id="action_report_packing_list" model="ir.actions.report">
+    <field name="name">Packing List</field>
+    <field name="model">sale.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">custom_sale_proforma_invoice.custom_report_saleorder_packing_list_document</field>
+    <field name="report_file">custom_sale_proforma_invoice.custom_report_saleorder_packing_list_document</field>
+    <field name="binding_model_id" ref="sale.model_sale_order" />
+    <field name="print_report_name">'Packing List - %s' % (object.name)</field>
+  </record>
+</odoo>

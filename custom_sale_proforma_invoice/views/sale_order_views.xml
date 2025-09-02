@@ -1,0 +1,217 @@
+<odoo>
+   <data>
+      <!-- Change the Sales menu label from Quotations to Proforma Invoices -->
+      <record id="menu_sale_quotations" model="ir.ui.menu">
+         <field name="name">Proforma Invoices</field>
+      </record>
+
+      <!-- Change the label of Quotation to Proforma Invoice in form and tree views -->
+      <record id="view_order_form_inherit_proforma" model="ir.ui.view">
+         <field name="name">sale.order.form.inherit.proforma</field>
+         <field name="model">sale.order</field>
+         <field name="inherit_id" ref="sale.view_order_form" />
+         <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="attributes">
+               <attribute name="widget">statusbar</attribute>
+               <attribute name="options">{'clickable': True}</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="replace">
+               <field
+                  name="state"
+                  widget="statusbar"
+                  statusbar_visible="draft,sent,sale,done,cancel"
+                  statusbar_colors='{"draft":"blue","sent":"blue","sale":"green","done":"grey","cancel":"red"}'
+               />
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+               <attribute name="string">Proforma Invoice Reference</attribute>
+            </xpath>
+         </field>
+      </record>
+
+      <record id="view_order_tree_inherit_proforma" model="ir.ui.view">
+         <field name="name">sale.order.tree.inherit.proforma</field>
+         <field name="model">sale.order</field>
+         <field name="inherit_id" ref="sale.view_order_tree" />
+         <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+               <attribute name="string">Proforma Invoice Reference</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+               <attribute name="widget">statusbar</attribute>
+               <attribute name="options">{'clickable': True}</attribute>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+               <attribute name="string">Proforma Invoices</attribute>
+            </xpath>
+         </field>
+      </record>
+
+      <!-- Change the name in action window from Quotations to Proforma Invoices -->
+      <record id="sale_order_action_inherit_proforma" model="ir.actions.act_window">
+         <field name="name">Proforma Invoices</field>
+         <field name="res_model">sale.order</field>
+         <field name="view_mode">tree,form</field>
+         <field name="view_id" ref="sale.view_order_tree" />
+         <field name="search_view_id" ref="sale.view_sales_order_filter" />
+         <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               Create your first Proforma Invoice
+            </p>
+         </field>
+      </record>
+
+      <!-- Specifically target the Quotation Tree View -->
+      <record id="view_quotation_tree_inherit_proforma" model="ir.ui.view">
+         <field name="name">sale.order.tree.inherit.proforma</field>
+         <field name="model">sale.order</field>
+         <field name="inherit_id" ref="sale.view_quotation_tree" />
+         <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+               <attribute name="string">Proforma Invoices</attribute>
+            </xpath>
+         </field>
+      </record>
+
+      <!-- Target the `action_quotations_with_onboarding` action -->
+      <record id="action_quotations_with_onboarding" model="ir.actions.act_window">
+         <field name="name">Proforma Invoices</field>
+         <field name="res_model">sale.order</field>
+         <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity</field>
+         <field name="view_id" ref="sale.view_order_tree" />
+         <field name="search_view_id" ref="sale.view_sales_order_filter" />
+         <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               Create your first Proforma Invoice
+            </p>
+         </field>
+         <field name="context"
+            >{'search_default_draft': 1, 'default_state': 'draft'}</field>
+         <field name="domain">[('state', '=', 'draft')]</field>
+      </record>
+
+      <record id="action_quotations" model="ir.actions.act_window">
+         <field name="name">Proforma Invoices</field>
+         <field name="res_model">sale.order</field>
+         <field name="view_mode"
+            >kanban,tree,form,calendar,pivot,graph,activity</field
+         >
+         <field name="view_id" ref="sale.view_order_tree" />
+         <field name="search_view_id" ref="sale.view_sales_order_filter" />
+         <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               Create your first Proforma Invoice
+            </p>
+         </field>
+         <field name="context"
+            >{'search_default_draft': 1, 'default_state': 'draft'}</field
+         >
+         <field name="domain">[('state', '=', 'draft')]</field>
+      </record>
+      <record id="view_order_form_inherit" model="ir.ui.view">
+         <field name="name">sale.order.form.inherit</field>
+         <field name="model">sale.order</field>
+         <field name="inherit_id" ref="sale.view_order_form" />
+         <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree" position="inside">
+                <field name="hs_code"/>
+                <field name="shelf_life_id"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//group" position="inside">
+                <field name="hs_code"/>
+                <field name="shelf_life_id" />
+            </xpath>
+            <!-- Insert supplier field after customer field -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+               <field name="supplier_id"/>
+               <!--field name="po_box_id" readonly="1"/-->
+               <field name="transport_type" invisible="1"/>
+            </xpath>
+
+            <!-- General Information section with updated Customer Purchase Order field -->
+            <xpath expr="//sheet/group" position="inside">
+               <group string="General Information">
+                  <field name="purchase_order_number_of_customer"  string="Po.No."/>
+                  <field name="customer_date_order" string="Customer Order Date"/>
+                  <field name="country_origin_id" />
+                  <field name="country_destination_id" />
+
+                  <field name="lc_requiers" />
+               </group>
+
+               <!-- Shipping Information -->
+               <group string="Shipping Information">
+                  <field name="incoterm_id" />
+                  <field name="transport_type" string="Transport Type" readonly="1"/>
+                  <field name="shipping_instruction" />
+                  <field name="location_loading" />
+                  <field name="location_destination" />
+               </group>
+
+               <!-- Delivery and Manufacturer Information -->
+               <group string="Delivery and Manufacturer">
+                  <!-- Date Range Field for Delivery with "From" and "To" Labels -->
+                  <field name="delivery_date_range"
+                         widget="date_range"
+                         string="Delivery Date Range"/>
+                  <field name="manufacturer"/>
+                  <!--field name="manufacturer_id" readonly='0' />
+                  <field name="hs_code" string="HS Code" readonly='0'/-->
+                
+               </group>
+               <group string="Bank Information">
+                  <!-- Bank Name field -->
+                  <field name="bank_id" />
+                  <!-- SWIFT Code (readonly, fetched from selected bank) -->
+                  <field name="bic" readonly="1" />
+                  <!-- Bank Account Numbers (filtered by selected bank) -->
+                  <field name="bank_account_ids" widget="many2many_tags" />
+                  <field name="payment_term"/>
+               </group>
+            </xpath>
+         </field>
+      </record>
+      <record id="view_order_form_inherit_lc_details" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.lc_details</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                  <!-- Add the letter_of_credit_id, lc_no, applicant_tin_no, etc., after the order lines -->
+                  <xpath expr="//field[@name='order_line']" position="after">
+                     <group attrs="{'invisible': [('state', 'not in', ('sale', 'done'))]}">
+                        <group>
+                              <field name="applicant_tin_no" placeholder="Applicant TIN No"/>
+                              <field name="lc_no" readonly="1"/>
+                              <field name="import_permit_no" placeholder="Import Permit No"/>
+                        </group>
+                        <group>
+                              <field name="lc_created" invisible='1'/>
+                              <field name="port_of_discharge" attrs="{'invisible': [('transport_type', '!=', 'sea')]}"/>
+                              <field name="lc_details_id" string="LC Details" attrs="{'readonly': [('lc_created', '=', True)]}"/>
+                        </group>
+                     </group>
+                  </xpath>
+            </field>
+         </record>
+         <record id="view_order_form_inherit_custom" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.custom</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page name="notes" string="Packing List">
+                        <group name="note_group" col="6" class="mt-2 mt-md-0">
+
+
+                            <group colspan="4">
+                                <field colspan="2" name="packing_list" nolabel="1"
+                                       placeholder="Paste here your Packing List Table..."/>
+                            </group>
+
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+         </record>
+   </data>
+</odoo>

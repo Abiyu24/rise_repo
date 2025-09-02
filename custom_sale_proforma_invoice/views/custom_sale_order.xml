@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="roel_sale_order_inherited_id" model="ir.ui.view">
+        <field name="name">sale.order.form.inherited</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Create LC button visible only if the order is confirmed and LC has not been created -->
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <button name="custom_create_function" type="object" string="Create LC" 
+                        attrs="{'invisible': [('state', '!=', 'sent')]}"/>
+            </xpath>
+
+            <!-- Smart button to display LC creation status -->
+            <xpath expr="//div[@name='button_box']/button[@name='action_preview_sale_order']" position="before">
+                <button class="oe_stat_button" type="object" name="return_list"
+                        attrs="{'invisible': [('lc_created', '=', False)]}">
+                    <div class="o_field_widget o_stat_info">
+                         <span class="o_stat_value">
+                            <!-- Use a static text instead of a dynamic field value to hide the numeric count -->
+                            <!-- <field name="custom_count" widget="statinfo" attrs="{'invisible': [('lc_created', '=', False)]}" /> -->
+                        </span>
+                        <span class="o_stat_text" attrs="{'invisible': [('lc_created', '=', False)]}">
+                            <img src="/custom_sale_proforma_invoice/static/src/img/icon.png" style="height:30px;width:30px;"/>
+                            <!-- Display "1 LC" when LC is created -->
+                            LC Created
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- Ensure lc_created field is present if needed -->
+            <xpath expr="//sheet" position="inside">
+                <field name="lc_created" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+

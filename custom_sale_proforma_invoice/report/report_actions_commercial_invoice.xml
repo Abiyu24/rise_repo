@@ -1,0 +1,169 @@
+<odoo>
+  <template id="custom_report_saleorder_commercial_document">
+    <t t-call="web.external_layout">
+      <t t-set="doc" t-value="docs" />
+      <t t-foreach="docs" t-as="doc">
+        <div class="page">
+          <main>
+            <!-- Proforma Invoice Header -->
+            <div class="row">
+              <div class="col-6">
+                <h2>Commercial Invoice</h2>
+              </div>
+              <div class="col-6 text-end">
+                <p>
+                  <strong>Dated:</strong>
+                  <span t-field="doc.date_order" />
+                </p>
+                <p>
+                  <strong>Invoice No.:</strong>
+                  <span t-field="doc.proforma_invoice_name" />
+                </p>
+              </div>
+            </div>
+            <hr />
+
+            <!-- Supplier and Consignee Info -->
+            <div class="row mt-4">
+              <div class="col-6">
+                <t t-if="doc.partner_id">
+                  <strong>Consignee:</strong>
+                  <p>
+                    <span t-field="doc.partner_id.name" /><br />
+                    <span t-field="doc.partner_id.zip" /><br />
+                    <span t-field="doc.partner_id.street" /><br />
+                    <span t-field="doc.partner_id.city" />, <span t-field="doc.partner_id.country_id.name" /><br />
+                    <span t-field="doc.partner_id.phone" /><br />
+                    <span t-field="doc.partner_id.email" /><br />
+
+                  </p>
+                </t>
+                <t>
+                  <p>
+                    <strong>Manufacturer :</strong><span t-field="doc.manufacturer_id" /><br />
+                    <strong>HS Code :</strong><span t-field="doc.hs_code" />
+                  </p>
+                </t>
+              </div>
+              <div class="col-6">
+                <t t-if="doc.country_origin_id or doc.country_destination_id">
+                  <table style="width: 100%; border: 1px solid black; border-collapse: collapse; margin-bottom: 20px">
+                    <tr>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <strong>Country of Origin</strong>
+                      </td>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <span t-field="doc.country_origin_id.name" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <strong>Country of Destination</strong>
+                      </td>
+                      <td style="border: 1px solid black; padding: 5px">
+                        <span t-field="doc.country_destination_id.name" />
+                      </td>
+                    </tr>
+                  </table>
+                </t>
+              </div>
+            </div>
+
+            <!-- Product Table -->
+            <table class="table table-sm o_main_table table-bordered mt-4" style="width: 100%">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Unit</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="doc.order_line" t-as="line">
+                  <tr>
+                    <td>
+                      <span t-field="line.product_id.name" />
+                    </td>
+                    <!-- <td>
+                      <span t-field="line.product_id.product_uom" />u
+                    </td>
+                    <td>
+                      <span t-field="line.product_uom_qty" />
+                    </td> -->
+                    <td>
+                      <span t-field="line.price_unit" />(<t t-esc="doc.currency_id.symbol" />)
+                    </td>
+                    <td>
+                      <span t-field="line.price_subtotal" />(<t t-esc="doc.currency_id.symbol" />)
+                    </td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+
+            <!-- Total Amount Section -->
+            <div class="row">
+              <div class="col-12 text-end">
+                <strong>Total:</strong>(<t t-esc="doc.currency_id.symbol" />)
+                <p><t t-esc="doc.amount_total" /> <t t-esc="doc.currency_id.symbol" /></p> (<t t-esc="doc.currency_id.symbol" />)
+                <hr />
+                <strong>Amount in Words:</strong>
+                <p><span t-field="doc.number_to_words" /> <t t-esc="doc.currency_id.symbol" /></p>
+                <hr />
+              </div>
+            </div>
+
+            <!-- Bank and Shipping Info -->
+            <div class="row">
+              <div class="col-6">
+                <strong>Shipping and Port Details</strong><br />
+                <hr />
+                <t t-if="doc.incoterm_id">
+                  <strong>Incoterm:</strong>
+                  <span t-field="doc.incoterm_id.name" /><br />
+                </t>
+                <t t-if="doc.shipping_instruction">
+                  <strong>Shipping Instruction:</strong>
+                  <span t-field="doc.shipping_instruction" /><br />
+                </t>
+                
+                <t t-if="doc.location_loading">
+                  <strong>Port of Loading:</strong>
+                  <span t-field="doc.location_loading" /><br />
+                </t>
+                <t t-if="doc.port_of_discharge">
+                  <strong>Port of Discharge:</strong>
+                  <span t-field="doc.port_of_discharge" /><br />
+                </t>
+                <t t-if="doc.location_destination">
+                  <strong>Port of Final Destination:</strong>
+                  <span t-field="doc.location_destination" /><br />
+                </t>
+                <t t-if="doc.delivery_date_range">
+                  <strong>Delivery:</strong>
+                  <span t-field="doc.delivery_date_range.name" /><br />
+                </t>
+                 <t t-if="doc.lc_no">
+                  <strong>L/C:</strong>
+                  <span t-field="doc.lc_no" /><br />
+                </t>
+              </div>
+            </div>
+          </main>
+        </div>
+      </t>
+    </t>
+  </template>
+
+  <record id="action_report_commercial_invoice" model="ir.actions.report">
+    <field name="name">Commercial Invoice</field>
+    <field name="model">sale.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">custom_sale_proforma_invoice.custom_report_saleorder_commercial_document</field>
+    <field name="report_file">custom_sale_proforma_invoice.custom_report_saleorder_commercial_document</field>
+    <field name="binding_model_id" ref="sale.model_sale_order" />
+    <field name="print_report_name">'Commercial Invoice - %s' % (object.name)</field>
+  </record>
+</odoo>
